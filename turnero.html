@@ -1250,6 +1250,14 @@
                 }
                 rememberBooking();
 
+                // Analytics: reserva aceptada por el servidor → evento "generate_lead" (evento clave en GA4).
+                // value = precio del servicio. NUNCA mandar nombre, email, teléfono ni comentarios.
+                try {
+                    if (typeof gtag === 'function') {
+                        gtag('event', 'generate_lead', { currency: 'ARS', value: Number(option.dataset.price), service: option.value });
+                    }
+                } catch (_) { /* la medición nunca debe frenar la reserva */ }
+
                 // El turno queda bloqueado en esta pestaña de inmediato
                 sessionBookings.push(booking);
                 (availability.byDate[booking.key] = availability.byDate[booking.key] || []).push({ start: booking.minutes, duration: booking.duration });

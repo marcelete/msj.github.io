@@ -13,18 +13,23 @@
 - `turnero.html`: campo trampa anti-bot, tiempo mínimo de llenado, máximo 2 reservas por navegador cada 24 h, `maxlength` en los campos, y ahora **lee la respuesta** del servidor (si el horario ya estaba tomado vuelve al paso 2).
 - `apps-script/Codigo.gs`: plantilla de backend endurecido (ver abajo). **Publicado y activo desde el 5/11/2026 (Apps Script v8): las protecciones del servidor ya están en producción.**
 
+**Medición (11/11/2026)**
+- Analytics `G-ZBFBKDN4E0` (cuenta del estudio) en las dos páginas.
+- `turnero.html` envía el evento `generate_lead` cuando el servidor acepta una reserva (`currency: 'ARS'`, `value` = precio del servicio, `service` = código del servicio). No viaja ningún dato personal. Falta marcarlo como evento clave en Analytics (ver `PENDIENTES.md`).
+- CSP comprobada en el sitio publicado: las dos páginas llegan a Google Analytics sin errores de "Content Security Policy".
+
 ## Lo que tenés que hacer vos (en orden de impacto)
 
 1. ✅ **HECHO (5/11/2026): `apps-script/Codigo.gs` publicado** como nueva versión de la implementación existente (v8). Activos: candado anti-simultáneas, validación de día/hora/servicio, tope por hora, tope de pre-reservas por persona, pre-reservas sin seña que vencen a las 24 h, horarios leídos de la planilla (pestañas "Horario semanal" y "Excepciones", ver ADMIN_HORARIOS.md) y columnas nuevas J (servicio) y K (estado: pendiente/confirmado/cancelado) en "Hoja 1".
 2. **La planilla**: dejala privada (solo vos), con verificación en 2 pasos en tu cuenta de Google. No la compartas con "cualquiera con el enlace". El Apps Script debe estar como *Ejecutar como: yo* / *Acceso: cualquier persona* (es lo que necesita el turnero), pero el GET solo devuelve fecha/hora/servicio, sin datos personales.
-3. **Google Search Console**: verificar bellstudio.com.ar, enviar `https://bellstudio.com.ar/sitemap.xml` y pedir indexar la home.
-4. **Perfil de Empresa en Google (Google Business Profile)**: es lo que más pesa para "masajes cerca de mí / Parque Patricios". La dirección (Combate de los Pozos 1680, Piso 7 Depto B) ya está en el sitio y en los datos estructurados; el paso a paso para crear y verificar el perfil está en `PENDIENTES.md` (Tema 1), pensado para que lo ejecute un agente en Chrome.
+3. ✅ **HECHO (5/11/2026): Google Search Console**: bellstudio.com.ar verificado con la cuenta del estudio, `sitemap.xml` enviado e indexación pedida para la home y el turnero.
+4. **Perfil de Empresa en Google (Google Business Profile)**: es lo que más pesa para "masajes cerca de mí / Parque Patricios". El perfil ya existe en la cuenta del estudio pero **falta verificarlo** (por video: guía en `VIDEO_VERIFICACION_GOOGLE.md`). La dirección (Combate de los Pozos 1680, Piso 7 Depto B) ya está en el sitio y en los datos estructurados; el paso a paso está en `PENDIENTES.md` (Tema 1), pensado para que lo ejecute un agente en Chrome.
 5. **Reseñas y menciones**: pedir reseñas en Google a cada cliente; vincular Instagram y el sitio entre sí.
 6. **Opcional, más fuerte contra bots**: agregar Cloudflare Turnstile (gratis) al formulario; requiere crear una clave en Cloudflare y verificarla en el Apps Script.
 7. **Dominio**: en GitHub (Settings → Pages) activar "Enforce HTTPS"; y cuenta de GitHub con 2FA.
 
 ## Cosas a revisar
 - Los pendientes de Google Maps, Analytics y Search Console están en `PENDIENTES.md`; el plan de marca en `MARCA_Y_CRECIMIENTO.md`.
-- **Precios distintos**: la home muestra Masaje Express a $60.000 y el turnero a $45.000.
+- ✅ Resuelto el 5/11/2026: los precios de la home y del turnero coinciden (Express $45.000).
 - Las secciones nuevas (zonas, preguntas) están solo en español; los 4 idiomas siguen cubriendo el resto de la home.
-- La CSP no pudo probarse contra Google Analytics real desde el entorno de desarrollo; después de publicar, abrir la consola del navegador (F12) y verificar que no haya errores de "Content Security Policy".
+- ✅ Resuelto el 11/11/2026: la CSP se probó en el sitio publicado y no bloquea a Google Analytics. Si se agrega otro servicio externo (mapa, Instagram embebido, etc.), hay que sumar su dominio a la CSP de cada página.

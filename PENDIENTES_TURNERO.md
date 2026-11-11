@@ -1,6 +1,12 @@
-# Turnero: estado al 5/11/2026 (esta sección manda)
+# Turnero: estado al 11/11/2026 (esta sección manda)
 
 > Todo lo que está debajo de esta sección es la nota original del 4/11/2026. Varias tareas quedaron resueltas; acá está el estado real.
+
+## Hecho el 11/11/2026
+
+- **Evento de Analytics al reservar:** en el handler de `submit`, justo después de `rememberBooking();` (o sea, solo cuando el servidor aceptó la reserva), se envía `gtag('event', 'generate_lead', { currency: 'ARS', value: Number(option.dataset.price), service: option.value })`. Está dentro de un `try` para que un error de medición nunca frene la reserva. No sale si el servidor responde `ok: false` ni en el camino del bot (campo trampa / llenado muy rápido). No se manda ningún dato personal.
+- **Cómo se probó:** en local, con Playwright y el Apps Script simulado (no se escribió nada en la planilla). Reserva aceptada → un POST, pantalla de confirmación y un solo evento `generate_lead` (`ARS`, `70000`, `sesion90`); reserva rechazada (`taken`) → un POST, sin confirmación y sin evento. Sin errores de JavaScript.
+- Falta, del lado de Analytics: marcar `generate_lead` como evento clave (ver `PENDIENTES.md`).
 
 ## Hecho el 5/11/2026
 
@@ -23,7 +29,7 @@
 
 1. **Cargar en `Excepciones` los próximos fines de semana libres y largos.** Hoy solo está el del 6 al 9/11/2026. Si no se carga un fin de semana, ese fin de semana no se puede reservar.
 2. **Probar una reserva real completa** (con un email propio) y borrar la fila de prueba de la planilla.
-3. **Actualizar los horarios publicados**: `index.html` (texto, FAQ y JSON-LD) y el perfil de Google siguen con el horario viejo (miércoles y viernes 19–22, fines de semana 7–13).
+3. **Actualizar los horarios publicados**: `index.html` ya tiene los horarios nuevos (5/11/2026, en el texto de preguntas frecuentes y en su JSON-LD). Falta el **perfil de Google**, que sigue con el horario viejo (miércoles y viernes 19–22, fines de semana 7–13) y se actualiza después de verificarlo.
 4. En la columna K de la planilla hay que pasar a mano de `pendiente` a `confirmado` cuando llega la seña; si no, la pre-reserva se libera a las 24 h.
 5. Opcional: Cloudflare Turnstile contra bots.
 6. Detalle de diseño: un turno que termina a medianoche se muestra como "22:00 - 00:00".

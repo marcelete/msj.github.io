@@ -1,11 +1,19 @@
 # PENDIENTES — Instrucciones para un agente (Claude en Chrome)
 
+## Novedades al 11/11/2026
+
+- [x] `turnero.html` envía el evento **`generate_lead`** a Analytics cada vez que el servidor acepta una reserva. Parámetros: `currency: 'ARS'`, `value` = precio del servicio elegido (no la seña) y `service` = código del servicio (`sesion60`, `sesion90`, `sesion120`, `4manos`, `entrenamiento`). No se manda ningún dato personal. Probado en local con el servidor simulado: con reserva aceptada sale el evento; con reserva rechazada (`taken`) no sale.
+- [x] CSP comprobada en el sitio publicado (11/11/2026): `index.html` y `turnero.html` llegan a `www.google-analytics.com` sin errores de "Content Security Policy".
+- [x] Precios: `index.html` y `turnero.html` coinciden desde el 5/11/2026 (ver la fila "Precios" de la tabla).
+- [ ] **Analytics → marcar `generate_lead` como evento clave**: Administrar → Visualización de datos → Eventos clave → "Nuevo evento clave" → escribir `generate_lead`. Se puede crear antes de que llegue la primera reserva. Opcional: Administrar → Definiciones personalizadas → crear la dimensión personalizada `service` (ámbito: evento) para ver qué servicio se reserva más.
+- [ ] Comprobar en Analytics → Tiempo real que el evento aparece con la próxima reserva real (no hace falta hacer una reserva de prueba).
+
 ## Novedades al 5/11/2026
 
 - [x] Search Console: sitio https://bellstudio.com.ar/ agregado y verificado con la cuenta bellizia.wellness.studio@gmail.com (etiqueta meta google-site-verification en index.html: NO borrarla) y sitemap.xml enviado.
 - [x] Analytics movido a la cuenta bellizia.wellness.studio@gmail.com (5/11/2026): cuenta "Bell Studio", propiedad bellstudio.com.ar, ID de medición G-ZBFBKDN4E0 ya puesto en index.html y turnero.html. La propiedad vieja (G-EM5K1XNP3L, de marcebellizia@gmail.com) queda sin uso. Verificar en 24–48 h que lleguen datos.
 - [x] Search Console: se pidió la indexación de la home y de turnero.html.
-- [ ] Analytics: marcar la reserva enviada del turnero como evento clave (hoy 0 eventos clave).
+- [ ] Analytics: marcar la reserva enviada del turnero como evento clave (hoy 0 eventos clave). → Actualizado el 11/11: el código ya envía `generate_lead`; solo falta marcarlo como evento clave (ver Novedades al 11/11/2026).
 - [ ] Pendiente decidir: pasar la planilla/Apps Script (hoy en marcebellizia@gmail.com) a la cuenta del estudio; por ahora se dejan donde están.
 - [ ] Crear la cuenta de Instagram del negocio (el sitio enlaza instagram.com/bell.studio.arg: confirmar que exista y sea del negocio).
 - [ ] Agregar Google Analytics a la cuenta de Instagram (vincular la medición del perfil/enlace de Instagram con la propiedad de Analytics, por ejemplo con enlaces con UTM en la bio).
@@ -39,7 +47,7 @@ Este archivo es una lista de tareas **para que las ejecute un agente de IA que m
 | Categoría principal | Masajista / Terapeuta de masajes (en inglés: *Massage therapist*) |
 | Categorías secundarias | Servicio de masajes, Entrenador personal, Centro de bienestar (usar solo las que Google ofrezca en la lista) |
 | Servicios | Masaje Express 60 min · Masaje Integral 90 min · Inmersión Total 120 min · Masaje a 4 manos 60 min · Entrenamiento personalizado 60 min |
-| Precios | ⚠️ **Preguntar al dueño antes de publicarlos.** La web muestra Express $60.000, Integral $70.000, Inmersión $90.000, 4 manos $100.000, Entrenamiento $25.000; el turnero muestra Express $45.000. |
+| Precios | Iguales en `index.html` y `turnero.html` desde el 5/11/2026: Express 60 min $45.000 · Integral 90 min $70.000 · Inmersión Total 120 min $90.000 · 4 manos 60 min $100.000 · Entrenamiento 60 min $25.000. La seña es el 50%. ⚠️ Confirmar con el dueño antes de cargarlos en Google o en redes, y antes de comunicar cualquier promoción, pack o voucher (esos precios no están definidos). |
 | Descripción corta (≤ 750 caracteres) | "Bell Studio es un estudio de masajes terapéuticos y descontracturantes y entrenamiento personalizado en Parque Patricios, Ciudad de Buenos Aires. Atiende Marcelo Bellizia, Profesor Superior de Educación Física y Masoterapeuta. Cada sesión empieza con una evaluación para tratar contracturas, dolores de espalda, tensión por trabajo de oficina o desgaste deportivo. Atendemos a vecinos de Parque Patricios, Nueva Pompeya, Barracas, San Cristóbal y Constitución. Reservá tu turno online." |
 | Fotos disponibles | `img/marcelo.png` del repositorio. El resto (fachada/entrada, interior, camilla, ambiente) las tiene que aportar el dueño. |
 
@@ -49,7 +57,7 @@ Este archivo es una lista de tareas **para que las ejecute un agente de IA que m
 
 **Qué es:** el Perfil de Empresa de Google (Google Business Profile, GBP) es la ficha gratuita que aparece en Google Maps y en el panel lateral de la búsqueda. Es la "publicidad gratis" en Maps: no hay que pagar anuncios.
 
-### 1.1 Revisar si ya existe un perfil  `[ ]`
+### 1.1 Revisar si ya existe un perfil  `[x]` (5/11/2026: el perfil existe, sin verificar, en la cuenta bellizia.wellness.studio@gmail.com; no crear otro)
 1. Con la sesión de Google del dueño, abrir https://business.google.com/ y buscar "Bell Studio".
 2. Buscar también en Google Maps "Bell Studio Combate de los Pozos 1680" por si alguien ya creó la ficha.
 3. **Si existe una ficha** → no crear otra (duplicar causa suspensión). Reclamarla ("Administrar este perfil") y seguir con 1.3.
@@ -101,10 +109,10 @@ Anotar al final: estado de verificación, cantidad de fotos, cantidad de reseña
 
 ## TEMA 2 — Google Analytics (medir visitas y reservas)
 
-**Estado actual:** ambas páginas (`index.html` y `turnero.html`) ya cargan la etiqueta de Google (`gtag.js`) con el ID **`G-EM5K1XNP3L`**. Lo que falta es verificar que esté recibiendo datos, configurarla bien y medir las reservas.
+**Estado actual (11/11/2026):** ambas páginas (`index.html` y `turnero.html`) cargan la etiqueta de Google (`gtag.js`) con el ID **`G-ZBFBKDN4E0`** (cuenta "Bell Studio" de bellizia.wellness.studio@gmail.com). El ID viejo `G-EM5K1XNP3L` (de marcebellizia@gmail.com) ya no se usa. El turnero envía `generate_lead` al confirmar una reserva. Lo que falta es verificar que lleguen datos, terminar la configuración y marcar `generate_lead` como evento clave.
 
 ### 2.1 Verificar que recibe datos  `[ ]`
-1. Abrir https://analytics.google.com/ con la cuenta del dueño y buscar la propiedad con el flujo de datos `G-EM5K1XNP3L` (Administrar → Flujos de datos). Si no existe, **avisar al dueño**: puede ser de otra cuenta.
+1. Abrir https://analytics.google.com/ con la cuenta **bellizia.wellness.studio@gmail.com** y entrar a la propiedad bellstudio.com.ar con el flujo de datos `G-ZBFBKDN4E0` (Administrar → Flujos de datos).
 2. Abrir https://bellstudio.com.ar/ en otra pestaña y comprobar en **Informes → Tiempo real** que aparece 1 usuario activo.
 3. Repetir con https://bellstudio.com.ar/turnero.html.
 
@@ -115,13 +123,10 @@ Anotar al final: estado de verificación, cantidad de fotos, cantidad de reseña
 - Excluir tráfico interno (IP del dueño) si la conoce: Administrar → Flujos → Configurar etiqueta → Definir tráfico interno.
 - Vincular **Search Console** (Administrar → Vinculación de productos) cuando el sitio esté verificado allí.
 
-### 2.3 Medir las reservas como "evento clave"  `[ ]`
-Hoy el turnero no envía un evento propio al terminar una reserva. **Esta parte requiere cambiar código** (la hace Claude Code en el repo, no el agente del navegador). Instrucción para Claude Code:
-- En `turnero.html`, dentro del handler de `submit`, justo después de `rememberBooking();` (reserva aceptada por el servidor), agregar:
-  `if (typeof gtag === 'function') gtag('event', 'generate_lead', { currency: 'ARS', value: deposit, service: option.value });`
-- No enviar nombre, email ni teléfono a Analytics (son datos personales).
-- Después, en Analytics → Administrar → Eventos, marcar `generate_lead` como **evento clave**.
-- Probar con una reserva de prueba y verificar el evento en Tiempo real (y borrar la fila de prueba de la planilla).
+### 2.3 Medir las reservas como "evento clave"  `[ ]` (código hecho el 11/11/2026; falta el paso en Analytics)
+- ✅ **Código (hecho el 11/11/2026):** en `turnero.html`, dentro del handler de `submit`, justo después de `rememberBooking();` (reserva aceptada por el servidor) se envía `gtag('event', 'generate_lead', { currency: 'ARS', value: <precio del servicio>, service: <código del servicio> })`. No se envían nombre, email, teléfono ni comentarios. Si el servidor rechaza la reserva, o si el envío parece de un bot, el evento no sale.
+- [ ] **Analytics (lo hace el agente del navegador, con permiso del dueño):** Administrar → Visualización de datos → Eventos clave → "Nuevo evento clave" → `generate_lead`.
+- [ ] Verificar el evento en Tiempo real con la próxima reserva real. No hace falta una reserva de prueba (si se hace, borrar después la fila de la planilla).
 
 ### 2.4 Privacidad  `[ ]`
 Avisar al dueño que, como se miden visitas y se guardan datos personales de clientes (nombre, email, teléfono), conviene agregar al sitio una **Política de Privacidad** breve conforme a la Ley 25.326 de Protección de Datos Personales. Proponer el texto; no publicarlo sin su OK.
@@ -135,7 +140,7 @@ A las 2–4 semanas, resumir: usuarios, canales de origen (búsqueda orgánica /
 
 ## TEMA 3 — Search Console (necesario para el SEO y para Analytics)
 
-### 3.1 Verificar el sitio y enviar el sitemap  `[ ]`
+### 3.1 Verificar el sitio y enviar el sitemap  `[x]` (5/11/2026: propiedad "Prefijo de URL" verificada con la etiqueta HTML en la cuenta bellizia.wellness.studio@gmail.com, sitemap enviado, indexación pedida para la home y turnero.html. Queda el punto 4, revisar Rendimiento)
 1. https://search.google.com/search-console → agregar propiedad **Dominio** `bellstudio.com.ar` (la verificación pide un registro DNS TXT: si el dueño no tiene acceso al DNS, usar propiedad "Prefijo de URL" `https://bellstudio.com.ar/` con la etiqueta HTML y avisar a Claude Code para que la agregue al `<head>` de `index.html`).
 2. Sitemaps → enviar `https://bellstudio.com.ar/sitemap.xml`.
 3. Inspección de URL → "Solicitar indexación" para `https://bellstudio.com.ar/`.
@@ -149,14 +154,14 @@ A las 2–4 semanas, resumir: usuarios, canales de origen (búsqueda orgánica /
 
 | Tarea | Estado | Fecha | Notas / enlaces |
 |---|---|---|---|
-| 1.1 Revisar perfil existente | pendiente | | |
-| 1.2 Crear y verificar perfil | pendiente | | |
+| 1.1 Revisar perfil existente | hecho | 5/11/2026 | El perfil existe sin verificar en la cuenta del estudio |
+| 1.2 Crear y verificar perfil | en curso | | Falta la verificación por video (guía en VIDEO_VERIFICACION_GOOGLE.md). Confirmar con el dueño si ya la hizo |
 | 1.3 Completar perfil | pendiente | | |
 | 1.4 Publicaciones | pendiente | | |
 | 1.5 Reseñas | pendiente | | |
 | 1.6 Consistencia NAP | pendiente | | |
 | 1.7 Otros directorios | pendiente | | |
-| 2.1–2.2 Analytics verificado y configurado | pendiente | | |
-| 2.3 Evento de reserva | pendiente | | |
+| 2.1–2.2 Analytics verificado y configurado | en curso | 5/11/2026 | Propiedad nueva G-ZBFBKDN4E0 en la cuenta del estudio; falta revisar la configuración de 2.2 |
+| 2.3 Evento de reserva | en curso | 11/11/2026 | El código ya envía `generate_lead`; falta marcarlo como evento clave en Analytics |
 | 2.4 Política de privacidad | pendiente | | |
-| 3.1 Search Console | pendiente | | |
+| 3.1 Search Console | hecho | 5/11/2026 | Verificado, sitemap enviado, indexación pedida |
