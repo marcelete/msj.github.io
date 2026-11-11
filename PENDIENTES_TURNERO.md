@@ -6,7 +6,7 @@
 
 - **Evento de Analytics al reservar:** en el handler de `submit`, justo después de `rememberBooking();` (o sea, solo cuando el servidor aceptó la reserva), se envía `gtag('event', 'generate_lead', { currency: 'ARS', value: Number(option.dataset.price), service: option.value })`. Está dentro de un `try` para que un error de medición nunca frene la reserva. No sale si el servidor responde `ok: false` ni en el camino del bot (campo trampa / llenado muy rápido). No se manda ningún dato personal.
 - **Cómo se probó:** en local, con Playwright y el Apps Script simulado (no se escribió nada en la planilla). Reserva aceptada → un POST, pantalla de confirmación y un solo evento `generate_lead` (`ARS`, `70000`, `sesion90`); reserva rechazada (`taken`) → un POST, sin confirmación y sin evento. Sin errores de JavaScript.
-- Falta, del lado de Analytics: marcar `generate_lead` como evento clave (ver `PENDIENTES.md`).
+- En Analytics, `generate_lead` quedó marcado como evento clave el mismo 11/11 (ver `PENDIENTES.md`). Solo falta verlo llegar con la primera reserva real.
 
 ## Hecho el 5/11/2026
 

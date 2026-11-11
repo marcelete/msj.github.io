@@ -5,7 +5,9 @@
 - [x] `turnero.html` envía el evento **`generate_lead`** a Analytics cada vez que el servidor acepta una reserva. Parámetros: `currency: 'ARS'`, `value` = precio del servicio elegido (no la seña) y `service` = código del servicio (`sesion60`, `sesion90`, `sesion120`, `4manos`, `entrenamiento`). No se manda ningún dato personal. Probado en local con el servidor simulado: con reserva aceptada sale el evento; con reserva rechazada (`taken`) no sale.
 - [x] CSP comprobada en el sitio publicado (11/11/2026): `index.html` y `turnero.html` llegan a `www.google-analytics.com` sin errores de "Content Security Policy".
 - [x] Precios: `index.html` y `turnero.html` coinciden desde el 5/11/2026 (ver la fila "Precios" de la tabla).
-- [ ] **Analytics → marcar `generate_lead` como evento clave**: Administrar → Visualización de datos → Eventos clave → "Nuevo evento clave" → escribir `generate_lead`. Se puede crear antes de que llegue la primera reserva. Opcional: Administrar → Definiciones personalizadas → crear la dimensión personalizada `service` (ámbito: evento) para ver qué servicio se reserva más.
+- [x] **Analytics: `generate_lead` marcado como evento clave** (11/11/2026, propiedad bellstudio.com.ar de la cuenta bellizia.wellness.studio@gmail.com). Dónde: Administrar → Visualización de datos → Eventos → "Crear evento" → nombre `generate_lead`, "Marcar como evento clave" activado, "Crear con código". Sin valor predeterminado (usa el `value` que manda el turnero) y recuento "Una vez por evento". Ya figura en la pestaña "Eventos clave".
+- [ ] Opcional: Administrar → Definiciones personalizadas → crear la dimensión personalizada `service` (ámbito: evento) para ver qué servicio se reserva más.
+- [x] El flujo de datos "Bell Studio web" (G-ZBFBKDN4E0) recibe tráfico (11/11/2026). La propiedad vieja de marcebellizia@gmail.com (G-EM5K1XNP3L) ya no recibe datos, como era de esperar.
 - [ ] Comprobar en Analytics → Tiempo real que el evento aparece con la próxima reserva real (no hace falta hacer una reserva de prueba).
 
 ## Novedades al 5/11/2026
@@ -13,7 +15,7 @@
 - [x] Search Console: sitio https://bellstudio.com.ar/ agregado y verificado con la cuenta bellizia.wellness.studio@gmail.com (etiqueta meta google-site-verification en index.html: NO borrarla) y sitemap.xml enviado.
 - [x] Analytics movido a la cuenta bellizia.wellness.studio@gmail.com (5/11/2026): cuenta "Bell Studio", propiedad bellstudio.com.ar, ID de medición G-ZBFBKDN4E0 ya puesto en index.html y turnero.html. La propiedad vieja (G-EM5K1XNP3L, de marcebellizia@gmail.com) queda sin uso. Verificar en 24–48 h que lleguen datos.
 - [x] Search Console: se pidió la indexación de la home y de turnero.html.
-- [ ] Analytics: marcar la reserva enviada del turnero como evento clave (hoy 0 eventos clave). → Actualizado el 11/11: el código ya envía `generate_lead`; solo falta marcarlo como evento clave (ver Novedades al 11/11/2026).
+- [x] Analytics: marcar la reserva enviada del turnero como evento clave. → Hecho el 11/11/2026 (ver Novedades al 11/11/2026).
 - [ ] Pendiente decidir: pasar la planilla/Apps Script (hoy en marcebellizia@gmail.com) a la cuenta del estudio; por ahora se dejan donde están.
 - [ ] Crear la cuenta de Instagram del negocio (el sitio enlaza instagram.com/bell.studio.arg: confirmar que exista y sea del negocio).
 - [ ] Agregar Google Analytics a la cuenta de Instagram (vincular la medición del perfil/enlace de Instagram con la propiedad de Analytics, por ejemplo con enlaces con UTM en la bio).
@@ -109,7 +111,7 @@ Anotar al final: estado de verificación, cantidad de fotos, cantidad de reseña
 
 ## TEMA 2 — Google Analytics (medir visitas y reservas)
 
-**Estado actual (11/11/2026):** ambas páginas (`index.html` y `turnero.html`) cargan la etiqueta de Google (`gtag.js`) con el ID **`G-ZBFBKDN4E0`** (cuenta "Bell Studio" de bellizia.wellness.studio@gmail.com). El ID viejo `G-EM5K1XNP3L` (de marcebellizia@gmail.com) ya no se usa. El turnero envía `generate_lead` al confirmar una reserva. Lo que falta es verificar que lleguen datos, terminar la configuración y marcar `generate_lead` como evento clave.
+**Estado actual (11/11/2026):** ambas páginas (`index.html` y `turnero.html`) cargan la etiqueta de Google (`gtag.js`) con el ID **`G-ZBFBKDN4E0`** (cuenta "Bell Studio" de bellizia.wellness.studio@gmail.com). El ID viejo `G-EM5K1XNP3L` (de marcebellizia@gmail.com) ya no se usa. El turnero envía `generate_lead` al confirmar una reserva y ese evento ya está marcado como evento clave (11/11/2026). El flujo recibe datos. Lo que falta es revisar la configuración de 2.2.
 
 ### 2.1 Verificar que recibe datos  `[ ]`
 1. Abrir https://analytics.google.com/ con la cuenta **bellizia.wellness.studio@gmail.com** y entrar a la propiedad bellstudio.com.ar con el flujo de datos `G-ZBFBKDN4E0` (Administrar → Flujos de datos).
@@ -123,9 +125,9 @@ Anotar al final: estado de verificación, cantidad de fotos, cantidad de reseña
 - Excluir tráfico interno (IP del dueño) si la conoce: Administrar → Flujos → Configurar etiqueta → Definir tráfico interno.
 - Vincular **Search Console** (Administrar → Vinculación de productos) cuando el sitio esté verificado allí.
 
-### 2.3 Medir las reservas como "evento clave"  `[ ]` (código hecho el 11/11/2026; falta el paso en Analytics)
+### 2.3 Medir las reservas como "evento clave"  `[x]` (11/11/2026; queda confirmar con la primera reserva real)
 - ✅ **Código (hecho el 11/11/2026):** en `turnero.html`, dentro del handler de `submit`, justo después de `rememberBooking();` (reserva aceptada por el servidor) se envía `gtag('event', 'generate_lead', { currency: 'ARS', value: <precio del servicio>, service: <código del servicio> })`. No se envían nombre, email, teléfono ni comentarios. Si el servidor rechaza la reserva, o si el envío parece de un bot, el evento no sale.
-- [ ] **Analytics (lo hace el agente del navegador, con permiso del dueño):** Administrar → Visualización de datos → Eventos clave → "Nuevo evento clave" → `generate_lead`.
+- ✅ **Analytics (hecho el 11/11/2026):** Administrar → Visualización de datos → Eventos → "Crear evento" → `generate_lead`, con "Marcar como evento clave" activado y "Crear con código". (En esta versión de Analytics ya no hay una pantalla aparte de "Eventos clave": están en una pestaña de "Eventos".)
 - [ ] Verificar el evento en Tiempo real con la próxima reserva real. No hace falta una reserva de prueba (si se hace, borrar después la fila de la planilla).
 
 ### 2.4 Privacidad  `[ ]`
@@ -161,7 +163,7 @@ A las 2–4 semanas, resumir: usuarios, canales de origen (búsqueda orgánica /
 | 1.5 Reseñas | pendiente | | |
 | 1.6 Consistencia NAP | pendiente | | |
 | 1.7 Otros directorios | pendiente | | |
-| 2.1–2.2 Analytics verificado y configurado | en curso | 5/11/2026 | Propiedad nueva G-ZBFBKDN4E0 en la cuenta del estudio; falta revisar la configuración de 2.2 |
-| 2.3 Evento de reserva | en curso | 11/11/2026 | El código ya envía `generate_lead`; falta marcarlo como evento clave en Analytics |
+| 2.1–2.2 Analytics verificado y configurado | en curso | 11/11/2026 | G-ZBFBKDN4E0 (cuenta del estudio) recibe tráfico; falta revisar la configuración de 2.2 |
+| 2.3 Evento de reserva | hecho | 11/11/2026 | El turnero envía `generate_lead` y está marcado como evento clave; confirmarlo en Tiempo real con la primera reserva real |
 | 2.4 Política de privacidad | pendiente | | |
 | 3.1 Search Console | hecho | 5/11/2026 | Verificado, sitemap enviado, indexación pedida |

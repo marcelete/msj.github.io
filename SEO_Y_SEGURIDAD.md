@@ -15,7 +15,7 @@
 
 **Medición (11/11/2026)**
 - Analytics `G-ZBFBKDN4E0` (cuenta del estudio) en las dos páginas.
-- `turnero.html` envía el evento `generate_lead` cuando el servidor acepta una reserva (`currency: 'ARS'`, `value` = precio del servicio, `service` = código del servicio). No viaja ningún dato personal. Falta marcarlo como evento clave en Analytics (ver `PENDIENTES.md`).
+- `turnero.html` envía el evento `generate_lead` cuando el servidor acepta una reserva (`currency: 'ARS'`, `value` = precio del servicio, `service` = código del servicio). No viaja ningún dato personal. Marcado como evento clave en Analytics el 11/11/2026.
 - CSP comprobada en el sitio publicado: las dos páginas llegan a Google Analytics sin errores de "Content Security Policy".
 
 ## Lo que tenés que hacer vos (en orden de impacto)
