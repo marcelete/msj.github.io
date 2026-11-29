@@ -18,12 +18,16 @@
 - `turnero.html` envía el evento `generate_lead` cuando el servidor acepta una reserva (`currency: 'ARS'`, `value` = precio del servicio, `service` = código del servicio). No viaja ningún dato personal. Marcado como evento clave en Analytics el 11/11/2026.
 - CSP comprobada en el sitio publicado: las dos páginas llegan a Google Analytics sin errores de "Content Security Policy".
 
+## Cambios del 29/11/2026
+- El sitio (texto, preguntas frecuentes, datos estructurados) y los eventos de calendario del turnero publican solo "Combate de los Pozos 1680", sin piso ni departamento.
+- Se corrigió el hash SRI de Font Awesome 6.4.0 en `index.html` y `turnero.html`: el anterior no coincidía, el navegador bloqueaba la hoja de estilos y no se veía ningún ícono. Si se cambia la versión, hay que actualizar también el hash.
+
 ## Lo que tenés que hacer vos (en orden de impacto)
 
 1. ✅ **HECHO (5/11/2026): `apps-script/Codigo.gs` publicado** como nueva versión de la implementación existente (v8). Activos: candado anti-simultáneas, validación de día/hora/servicio, tope por hora, tope de pre-reservas por persona, pre-reservas sin seña que vencen a las 24 h, horarios leídos de la planilla (pestañas "Horario semanal" y "Excepciones", ver ADMIN_HORARIOS.md) y columnas nuevas J (servicio) y K (estado: pendiente/confirmado/cancelado) en "Hoja 1".
 2. **La planilla**: dejala privada (solo vos), con verificación en 2 pasos en tu cuenta de Google. No la compartas con "cualquiera con el enlace". El Apps Script debe estar como *Ejecutar como: yo* / *Acceso: cualquier persona* (es lo que necesita el turnero), pero el GET solo devuelve fecha/hora/servicio, sin datos personales.
 3. ✅ **HECHO (5/11/2026): Google Search Console**: bellstudio.com.ar verificado con la cuenta del estudio, `sitemap.xml` enviado e indexación pedida para la home y el turnero.
-4. **Perfil de Empresa en Google (Google Business Profile)**: es lo que más pesa para "masajes cerca de mí / Parque Patricios". El perfil ya existe en la cuenta del estudio pero **falta verificarlo** (por video: guía en `VIDEO_VERIFICACION_GOOGLE.md`). La dirección (Combate de los Pozos 1680, Piso 7 Depto B) ya está en el sitio y en los datos estructurados; el paso a paso está en `PENDIENTES.md` (Tema 1), pensado para que lo ejecute un agente en Chrome.
+4. **Perfil de Empresa en Google (Google Business Profile)**: es lo que más pesa para "masajes cerca de mí / Parque Patricios". El perfil ya existe en la cuenta del estudio pero **falta verificarlo** (por video: guía en `VIDEO_VERIFICACION_GOOGLE.md`). La dirección (Combate de los Pozos 1680, sin piso ni departamento desde el 29/11/2026) ya está en el sitio y en los datos estructurados; el paso a paso está en `PENDIENTES.md` (Tema 1), pensado para que lo ejecute un agente en Chrome.
 5. **Reseñas y menciones**: pedir reseñas en Google a cada cliente; vincular Instagram y el sitio entre sí.
 6. **Opcional, más fuerte contra bots**: agregar Cloudflare Turnstile (gratis) al formulario; requiere crear una clave en Cloudflare y verificarla en el Apps Script.
 7. **Dominio**: en GitHub (Settings → Pages) activar "Enforce HTTPS"; y cuenta de GitHub con 2FA.

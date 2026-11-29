@@ -21,7 +21,7 @@ Guía práctica, de bajo costo, para un estudio unipersonal de masajes y entrena
 
 ## 2. Consistencia: lo primero que construye confianza
 
-- Mismo nombre, dirección y teléfono en todos lados: **Bell Studio · Combate de los Pozos 1680, Piso 7 Depto B · +54 9 11 6511-8935**.
+- Mismo nombre, dirección y teléfono en todos lados: **Bell Studio · Combate de los Pozos 1680 · +54 9 11 6511-8935**.
 - Misma foto de perfil y misma descripción en Instagram, WhatsApp Business y Google.
 - Un solo link para reservar: `https://bellstudio.com.ar/turnero.html` (en la bio de Instagram, en WhatsApp y en el Perfil de Google).
 - **WhatsApp Business** (gratis): perfil con dirección, horarios, catálogo de los 5 servicios, mensaje de bienvenida y respuestas rápidas ("Horarios", "Precios", "Cómo reservar", "Ubicación").

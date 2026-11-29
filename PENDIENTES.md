@@ -39,7 +39,7 @@ Este archivo es una lista de tareas **para que las ejecute un agente de IA que m
 |---|---|
 | Nombre | **Bell Studio** (exactamente así, sin agregar palabras clave) |
 | Responsable | Marcelo Bellizia — Profesor Superior de Educación Física y Masoterapeuta |
-| Dirección | Combate de los Pozos 1680, Piso 7, Depto B — entre Av. Brasil y Av. Juan de Garay — Ciudad Autónoma de Buenos Aires, Argentina |
+| Dirección | Combate de los Pozos 1680 — entre Av. Brasil y Av. Juan de Garay — Ciudad Autónoma de Buenos Aires, Argentina |
 | Barrio | Parque Patricios (limítrofe con Constitución, San Cristóbal, Nueva Pompeya y Barracas) |
 | Teléfono / WhatsApp | +54 9 11 6511-8935 |
 | Sitio web | https://bellstudio.com.ar/ |
@@ -68,7 +68,7 @@ Este archivo es una lista de tareas **para que las ejecute un agente de IA que m
 ### 1.2 Crear el perfil  `[ ]`
 1. En business.google.com → "Agregar tu empresa". Nombre: **Bell Studio**.
 2. Tipo de empresa: la categoría principal de la tabla.
-3. Ubicación: **sí, los clientes visitan el local**. Cargar la dirección de la tabla, incluyendo "Piso 7, Depto B". Marcar el pin exacto en el mapa sobre Combate de los Pozos 1680.
+3. Ubicación: **sí, los clientes visitan el local**. Cargar la dirección de la tabla (sin piso ni departamento). Marcar el pin exacto en el mapa sobre Combate de los Pozos 1680.
 4. Área de servicio: agregar Parque Patricios, Nueva Pompeya, Barracas, San Cristóbal y Constitución (si Google lo ofrece).
 5. Teléfono y sitio web de la tabla.
 6. **Verificación:** elegir el método que ofrezca Google (suele ser video o llamada; a veces postal). Si pide video, **detenerse y avisar al dueño**: tiene que mostrar con el celular la calle y la entrada del edificio, el timbre/portero con el nombre o depto B, y el interior donde atiende. El agente no puede hacerlo.

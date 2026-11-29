@@ -2,6 +2,10 @@
 
 > Todo lo que está debajo de esta sección es la nota original del 4/11/2026. Varias tareas quedaron resueltas; acá está el estado real.
 
+## Hecho el 29/11/2026
+- La ubicación de los eventos de Google Calendar y del archivo .ics quedó en "Combate de los Pozos 1680, Buenos Aires" (sin piso ni departamento).
+- Corregido el hash SRI de Font Awesome: los íconos del turnero no se cargaban.
+
 ## Hecho el 11/11/2026
 
 - **Evento de Analytics al reservar:** en el handler de `submit`, justo después de `rememberBooking();` (o sea, solo cuando el servidor aceptó la reserva), se envía `gtag('event', 'generate_lead', { currency: 'ARS', value: Number(option.dataset.price), service: option.value })`. Está dentro de un `try` para que un error de medición nunca frene la reserva. No sale si el servidor responde `ok: false` ni en el camino del bot (campo trampa / llenado muy rápido). No se manda ningún dato personal.

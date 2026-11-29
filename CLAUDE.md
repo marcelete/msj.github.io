@@ -38,6 +38,8 @@ Los horarios de atención **ya no están en el código**: salen de la planilla (
 ## Security / SEO conventions
 
 - Both pages set a CSP via `<meta>` (GitHub Pages can't set headers). Any new external script/style/image/connect host must be added to that meta in every page or it will be blocked.
+- La dirección se publica **sin piso ni departamento** ("Combate de los Pozos 1680"), por pedido del dueño (29/11/2026).
+- Font Awesome se carga con SRI: al cambiar de versión hay que actualizar el hash en las dos páginas, o no se ve ningún ícono.
 - Never put user-supplied text into `innerHTML`; use `textContent`.
 - `index.html` carries JSON-LD (business + FAQ); keep the FAQ markup and JSON-LD in sync.
 
