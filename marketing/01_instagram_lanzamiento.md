@@ -83,7 +83,7 @@ Estos links llevan al mismo turnero de siempre. La parte que empieza con `?utm_`
 | Sticker de link en historias | `https://bellstudio.com.ar/turnero.html?utm_source=instagram&utm_medium=social&utm_campaign=historias` |
 | Respuestas de WhatsApp | `https://bellstudio.com.ar/turnero.html?utm_source=whatsapp&utm_medium=chat&utm_campaign=respuestas` |
 | Perfil de Google (link de reservas) | `https://bellstudio.com.ar/turnero.html?utm_source=google&utm_medium=organic&utm_campaign=perfil_google` |
-| QR en flyers o tarjetas | `https://bellstudio.com.ar/turnero.html?utm_source=flyer&utm_medium=offline&utm_campaign=qr` |
+| QR en flyers o tarjetas | `https://bellstudio.com.ar/q.html?z=<zona>` (anota el escaneo y abre el turnero con `utm_source=tarjeta&utm_medium=qr&utm_content=<zona>`; ver `Bell Studio Manager\QR Publicitario\`) |
 
 Link directo a tu WhatsApp con el mensaje ya escrito, para usar en publicaciones e historias:
 

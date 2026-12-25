@@ -611,6 +611,24 @@
         const MAX_BOOKINGS_PER_DAY = 2;
         const MIN_FILL_SECONDS = 5;
         const pageLoadedAt = Date.now();
+
+        // Origen de la visita según los UTM del link ("tarjeta/qr/pompeya", "instagram/social/bio"...).
+        // Se guarda en la pestaña para que sobreviva a un cambio de idioma o una recarga, y viaja
+        // con la reserva (columna L de la planilla). Sin UTM: "directo".
+        const visitOrigin = (() => {
+            const clean = v => String(v || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
+            try {
+                const p = new URLSearchParams(location.search);
+                const parts = [p.get('utm_source'), p.get('utm_medium'), p.get('utm_content') || p.get('utm_campaign')]
+                    .map(clean).filter(Boolean);
+                if (parts.length) {
+                    const origin = parts.join('/');
+                    sessionStorage.setItem('bs_origin', origin);
+                    return origin;
+                }
+                return sessionStorage.getItem('bs_origin') || 'directo';
+            } catch (_) { return 'directo'; }
+        })();
         const RATE_KEY = 'bs_bookings';
         function recentBookings() {
             try {
@@ -1217,7 +1235,8 @@
                 service: option.value,
                 lang: currentLang, // Send lang to backend just in case
                 website: '', // campo trampa (el servidor rechaza si llega con contenido)
-                elapsed: Math.round((Date.now() - pageLoadedAt) / 1000) // segundos que tardó en completar
+                elapsed: Math.round((Date.now() - pageLoadedAt) / 1000), // segundos que tardó en completar
+                origin: visitOrigin // de dónde llegó (UTM); el Apps Script viejo lo ignora
             };
 
             try {

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bell Studio</title>
+    <!-- Puerta de entrada de los QR impresos (tarjetas por zona): bellstudio.com.ar/q.html?z=<zona>.
+         Anota el escaneo en la planilla (pestaña "Escaneos") y manda al turnero con UTM.
+         No se indexa ni va en sitemap.xml. -->
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+    <style>
+        body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+               background: #fdfcfb; color: #2c2c2c; font-family: Georgia, serif; letter-spacing: 0.1em; }
+        .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #7a694a; margin-right: 10px; vertical-align: middle; }
+        a { color: #6a5a3f; }
+        p { font-family: system-ui, sans-serif; letter-spacing: 0; font-size: 14px; color: #666; text-align: center; }
+    </style>
+</head>
+<body>
+    <div>
+        <div><span class="dot"></span><strong>BELL STUDIO</strong></div>
+        <p>Abriendo el turnero… <a id="go" href="turnero.html">tocá acá si no abre</a></p>
+    </div>
+    <script>
+        (function () {
+            // Misma URL que GOOGLE_SCRIPT_URL en turnero.html.
+            var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwduTI9apkTEuufQsfEIyxGOX4zcO0EyYNXbhqHZsgz-2I1Fcjpj1bGlHiOaVaOxW4lHA/exec';
+            var params = new URLSearchParams(location.search);
+            var zona = String(params.get('z') || 'sin-zona').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30) || 'sin-zona';
+
+            // ¿Este teléfono ya escaneó alguna tarjeta? (solo una marca local, sin datos personales)
+            var repite = '0';
+            try { repite = localStorage.getItem('bs_qr') ? '1' : '0'; localStorage.setItem('bs_qr', '1'); } catch (_) {}
+
+            var destino = 'turnero.html?utm_source=tarjeta&utm_medium=qr&utm_campaign=tarjetas_qr&utm_content=' + encodeURIComponent(zona);
+            document.getElementById('go').href = destino;
+
+            var fuera = false;
+            function ir() { if (!fuera) { fuera = true; location.replace(destino); } }
+
+            // Anotar el escaneo; nunca demorar a la persona más de 1,5 s.
+            setTimeout(ir, 1500);
+            try {
+                fetch(SCRIPT_URL + '?action=scan&z=' + encodeURIComponent(zona) + '&r=' + repite,
+                      { mode: 'no-cors', keepalive: true, cache: 'no-store' })
+                    .then(ir, ir);
+            } catch (_) { ir(); }
+        })();
+    </script>
+</body>
+</html>

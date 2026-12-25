@@ -2,6 +2,14 @@
 
 > Todo lo que está debajo de esta sección es la nota original del 4/11/2026. Varias tareas quedaron resueltas; acá está el estado real.
 
+## Hecho el 25/12/2026: tarjetas con QR por zona
+- `q.html?z=<zona>` es la puerta de entrada de los QR impresos: anota el escaneo en el Apps Script (`GET ?action=scan&z=<zona>&r=<0|1>`, pestaña "Escaneos": fecha y hora, zona, primera vez en ese teléfono) y manda al turnero con `utm_source=tarjeta&utm_medium=qr&utm_campaign=tarjetas_qr&utm_content=<zona>`. Nunca demora más de 1,5 s, aunque el Apps Script no responda.
+- `turnero.html` arma `visitOrigin` con los UTM (`fuente/medio/contenido`, o `directo`), lo guarda en `sessionStorage` (`bs_origin`) y lo manda como `origin` con la reserva.
+- Apps Script v9: guarda `origin` en la **columna L** ("origen") de "Hoja 1", lo pone en el mail al dueño ("Llegó por") y anota los escaneos. `crearResumenQR()` (se ejecuta a mano una vez) arma la pestaña "Resumen QR": escaneos por zona, teléfonos distintos por zona y reservas por origen.
+- **Pendiente del dueño:** pegar `apps-script/Codigo.gs` en el proyecto de Apps Script, publicarlo como *nueva versión de la implementación existente* y ejecutar `crearResumenQR()` una vez. Hasta entonces el turnero y `q.html` funcionan igual, pero no se anotan escaneos ni la columna L.
+- Horario de verano 2027: `cargarHorarioVerano2027()` carga en "Excepciones" enero (días impares) y febrero (días pares) de 10:00 a 22:00, y cierra los demás días (ver `ADMIN_HORARIOS.md`). La pregunta frecuente de horarios de `index.html` y su JSON-LD ya lo anuncian. **Pendiente:** el dueño la ejecuta una vez después de publicar la v9; el 1/3/2027 hay que sacar el aviso de verano de `index.html`.
+- Las tarjetas y el generador de QR viven fuera del repo: `Escritorio\Bell Studio Manager\QR Publicitario\`.
+
 ## Hecho el 29/11/2026
 - La ubicación de los eventos de Google Calendar y del archivo .ics quedó en "Combate de los Pozos 1680, Buenos Aires" (sin piso ni departamento).
 - Corregido el hash SRI de Font Awesome: los íconos del turnero no se cargaban.

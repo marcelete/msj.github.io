@@ -17,6 +17,10 @@ Una fila por rango. Columnas: día de la semana, desde, hasta. Un día puede ten
 
 Horario base vigente al 5/11/2026: lunes 10:00–11:30 y 20:00–24:00; miércoles 18:30–24:00; martes y jueves cerrado.
 
+## Horario de verano 2027 (enero y febrero)
+
+En enero se atiende los días impares y en febrero los días pares, de 10:00 a 22:00; los demás días, cerrado. Se carga con la función `cargarHorarioVerano2027()` del Apps Script (menú Ejecutar, una sola vez): escribe una fila por día del 1/1 al 28/2/2027 en "Excepciones" y antes pasa a "Excepciones (respaldo)" lo que hubiera cargado para esas fechas. Los horarios están en la constante `VERANO_2027`. Desde el 1/3/2027 vuelve solo el "Horario semanal".
+
 ## Pestaña "Excepciones"
 
 Una excepción para una fecha REEMPLAZA al horario semanal de ese día. Columnas: fecha, tipo (abierto o cerrado), desde, hasta. Para "cerrado" se dejan desde/hasta vacíos. Para varios rangos el mismo día, una fila por rango.
@@ -36,4 +40,4 @@ Fines de semana libres (alternan común / largo):
 
 ## Backend
 
-El código está en apps-script/Codigo.gs (publicado como v8). Si se modifica hay que publicarlo desde Apps Script como "Nueva versión" de la implementación existente (una implementación nueva cambia la URL y rompe el turnero). Después de cualquier cambio, actualizar los .md (ver CLAUDE.md).
+El código está en apps-script/Codigo.gs (v9 desde el 25/12/2026; hasta que el dueño la publique, sigue la v8). Si se modifica hay que publicarlo desde Apps Script como "Nueva versión" de la implementación existente (una implementación nueva cambia la URL y rompe el turnero). Después de cualquier cambio, actualizar los .md (ver CLAUDE.md).

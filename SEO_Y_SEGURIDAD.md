@@ -18,6 +18,11 @@
 - `turnero.html` envía el evento `generate_lead` cuando el servidor acepta una reserva (`currency: 'ARS'`, `value` = precio del servicio, `service` = código del servicio). No viaja ningún dato personal. Marcado como evento clave en Analytics el 11/11/2026.
 - CSP comprobada en el sitio publicado: las dos páginas llegan a Google Analytics sin errores de "Content Security Policy".
 
+## Cambios del 25/12/2026
+- Nueva página `q.html` (destino de los QR de las tarjetas): `noindex, nofollow`, fuera de `sitemap.xml`, con CSP propia (`default-src 'none'`; solo se conecta a `script.google.com` y `script.googleusercontent.com`). No carga Analytics: la visita se mide en el turnero, que recibe los UTM.
+- El escaneo no guarda IP ni datos personales: zona, fecha y hora, y si el teléfono ya había escaneado (marca `bs_qr` en `localStorage`). El Apps Script limita los escaneos anotados a `MAX_SCANS_PER_HOUR` y limpia la zona (solo `a-z`, `0-9` y `-`).
+- `origin` (UTM de la visita) viaja con la reserva; nunca se manda a Analytics junto con datos personales.
+
 ## Cambios del 29/11/2026
 - El sitio (texto, preguntas frecuentes, datos estructurados) y los eventos de calendario del turnero publican solo "Combate de los Pozos 1680", sin piso ni departamento.
 - Se corrigió el hash SRI de Font Awesome 6.4.0 en `index.html` y `turnero.html`: el anterior no coincidía, el navegador bloqueaba la hoja de estilos y no se veía ningún ícono. Si se cambia la versión, hay que actualizar también el hash.
